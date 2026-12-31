@@ -1,0 +1,39 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-practice
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: ${SA_PASSWORD:?set SA_PASSWORD in .env}
+      MSSQL_PID: Developer
+    entrypoint: ["/bin/bash", "/entrypoint.sh"]
+    volumes:
+      - ./entrypoint.sh:/entrypoint.sh:ro
+      - ./init:/init:ro
+      - sqlserver_data:/var/opt/mssql
+    ports:
+      - "1433:1433"
+    networks:
+      - sql-practice-net
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:latest
+    container_name: sql-practice-adminer
+    environment:
+      ADMINER_DEFAULT_SERVER: sqlserver
+      ADMINER_DESIGN: pepa-linha-dark
+    ports:
+      - "8097:8080"
+    networks:
+      - sql-practice-net
+    depends_on:
+      - sqlserver
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+
+networks:
+  sql-practice-net:
+    driver: bridge

@@ -1,0 +1,70 @@
+# Apache Guacamole — clientless browser RDP/VNC/SSH gateway
+# Three-container official stack: guacd + guacamole webapp + postgres
+# Webapp exposed on container port 8080 (path /guacamole/), reached
+# by NPM over the shared npm_default network. No host ports published.
+
+services:
+  guacd:
+    image: guacamole/guacd:latest
+    container_name: guacamole-guacd
+    restart: unless-stopped
+    expose:
+      - "4822"   # guacd protocol — internal only
+    networks:
+      - guac-net
+
+  postgres:
+    image: postgres:15
+    container_name: guacamole-postgres
+    restart: unless-stopped
+    expose:
+      - "5432"   # postgres — internal only
+    environment:
+      POSTGRES_DB: guacamole_db
+      POSTGRES_USER: guacamole_user
+      POSTGRES_PASSWORD: ${GUAC_DB_PASSWORD}
+    volumes:
+      # Postgres data on a docker volume — NFS bind fails the entrypoint chown.
+      - guacamole-pgdata:/var/lib/postgresql/data
+      # Schema bootstrap SQL is read-only; no chown needed, NAS bind is fine.
+      - /mnt/nas/docker-configs/guacamole/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - guac-net
+
+  guacamole:
+    image: guacamole/guacamole:latest
+    container_name: guacamole-web
+    restart: unless-stopped
+    expose:
+      - "8080"   # webapp — reached by NPM via npm_default
+    environment:
+      GUACD_HOSTNAME: guacd
+      POSTGRESQL_HOSTNAME: postgres
+      POSTGRESQL_DATABASE: guacamole_db
+      POSTGRESQL_USER: guacamole_user
+      POSTGRESQL_PASSWORD: ${GUAC_DB_PASSWORD}
+      POSTGRESQL_AUTO_CREATE_ACCOUNTS: "true"
+      # OIDC SSO via Authentik (implicit flow — Guacamole's only supported mode)
+      OPENID_AUTHORIZATION_ENDPOINT: https://authentik.yourdomain.com/application/o/authorize/
+      OPENID_JWKS_ENDPOINT: https://authentik.yourdomain.com/application/o/guacamole/jwks/
+      OPENID_ISSUER: https://authentik.yourdomain.com/application/o/guacamole/
+      OPENID_CLIENT_ID: guacamole
+      OPENID_REDIRECT_URI: https://guacamole.yourdomain.com/guacamole/
+      OPENID_USERNAME_CLAIM_TYPE: email
+      OPENID_SCOPE: "openid email profile"
+      EXTENSION_PRIORITY: openid
+    depends_on:
+      - guacd
+      - postgres
+    networks:
+      - guac-net
+      - npm_default
+
+volumes:
+  guacamole-pgdata:
+
+networks:
+  guac-net:
+    driver: bridge
+  npm_default:
+    external: true

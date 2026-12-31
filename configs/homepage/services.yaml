@@ -1,0 +1,110 @@
+---
+- Infrastructure:
+    - Portainer:
+        icon: portainer
+        href: https://portainer.yourdomain.com
+        description: Docker container management
+    - Nginx Proxy Manager:
+        icon: nginx
+        href: https://proxy.yourdomain.com
+        description: Reverse proxy & SSL
+    - Pi-hole:
+        icon: pi-hole
+        href: https://pihole.yourdomain.com
+        description: Network-wide ad blocking
+    - Uptime Kuma:
+        icon: uptime-kuma
+        href: https://uptime-kuma.yourdomain.com
+        description: Service uptime monitoring
+    - Speedtest Tracker:
+        icon: speedtest-tracker
+        href: https://speedtest.yourdomain.com
+        description: ISP speed tracking
+
+- Home Automation:
+    - Home Assistant:
+        icon: home-assistant
+        href: https://homeassistant.yourdomain.com
+        description: Smart home control
+
+- Media:
+    - Plex:
+        icon: plex
+        href: https://plex.yourdomain.com
+        description: Media streaming
+    - Jellyfin:
+        icon: jellyfin
+        href: https://jellyfin.yourdomain.com
+        description: Media streaming
+    - Immich:
+        icon: immich
+        href: https://immich.yourdomain.com
+        description: Photo management
+    - Audiobookshelf:
+        icon: audiobookshelf
+        href: https://audiobookshelf.yourdomain.com
+        description: Audiobook server
+    - Calibre:
+        icon: calibre
+        href: https://calibre.yourdomain.com
+        description: eBook management
+
+- Search:
+    - SearXNG:
+        icon: searxng
+        href: https://searxng.yourdomain.com
+        description: Privacy-respecting search
+
+- Productivity:
+    - Nextcloud:
+        icon: nextcloud
+        href: https://nextcloud.yourdomain.com
+        description: File sync & cloud storage
+    - Vaultwarden:
+        icon: vaultwarden
+        href: https://vaultwarden.yourdomain.com
+        description: Password manager
+    - Paperless-ngx:
+        icon: paperless
+        href: https://paperless.yourdomain.com
+        description: Document management
+    - WordPress:
+        icon: wordpress
+        href: https://wordpress.yourdomain.com
+        description: Website
+    - Stirling PDF:
+        icon: stirling-pdf
+        href: https://stirling-pdf.yourdomain.com
+        description: PDF tools
+    - IT-Tools:
+        icon: it-tools
+        href: https://it-tools.yourdomain.com
+        description: Developer & IT utilities
+    - Mealie:
+        icon: mealie
+        href: https://mealie.yourdomain.com
+        description: Recipe manager
+    - Linkwarden:
+        icon: linkwarden
+        href: https://linkwarden.yourdomain.com
+        description: Bookmark manager
+    - DumbPad:
+        icon: note-text
+        href: https://dumbpad.yourdomain.com
+        description: Simple collaborative notes
+
+- Development:
+    - SQL Practice:
+        icon: adminer
+        href: http://<DOCKER_HOST_IP>:8097
+        description: SQL Server practice database
+
+- Automation:
+    - n8n:
+        icon: n8n
+        href: https://n8n.yourdomain.com
+        description: Workflow automation
+    - Ollama:
+        icon: ollama
+        href: https://ollama.yourdomain.com
+        description: Local AI model chat
